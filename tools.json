@@ -1,0 +1,72 @@
+[
+  {
+    "name": "de_issuer_figures",
+    "description": "Revenue, net income and total assets for a German listed issuer, read live from the consolidated-statements workbook the issuer itself publishes with its annual report. Not XBRL-tagged. Returns every candidate line with its label verbatim, sheet and row, the value as printed, the scale as stated and where, the period as the column header prints it (restated and previous columns kept apart), the workbook date and sha256, and what the sheet says of itself (audited, IFRS, consolidated, or \"not_stated\"). No line is chosen for you. Misses are line_not_in_workbook or line_present_value_blank; a fetch or parse failure is workbook_unreadable, never a miss. Issuers: Deutsche Telekom, BASF, Volkswagen, Fresenius, Merck KGaA, RWE, adidas, Beiersdorf, Deutsche Börse; Siemens is not covered (PDF only).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "issuer": {
+          "type": "string",
+          "description": "Issuer id or name, e.g. \"deutsche-telekom\", \"BASF SE\", \"Volkswagen\". Use de_issuers_list for ids."
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "revenue",
+              "net_income",
+              "total_assets"
+            ]
+          },
+          "description": "Which concepts to look up. Default: all three."
+        }
+      },
+      "required": [
+        "issuer"
+      ]
+    }
+  },
+  {
+    "name": "de_issuer_statement",
+    "description": "One whole consolidated statement (income, balance or cash_flow) of a German listed issuer exactly as its own published workbook prints it: every row with the label verbatim, sheet and row, each period column with its header as printed, values as printed, the scale and the cell stating it. Not XBRL-tagged. Pages with offset and next_offset.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "issuer": {
+          "type": "string",
+          "description": "Issuer id or name."
+        },
+        "statement": {
+          "type": "string",
+          "enum": [
+            "income",
+            "balance",
+            "cash_flow"
+          ],
+          "description": "Which statement."
+        },
+        "offset": {
+          "type": "number",
+          "description": "Row offset for paging (default 0)."
+        },
+        "limit": {
+          "type": "number",
+          "description": "Rows per page (default 150, max 400)."
+        }
+      },
+      "required": [
+        "issuer",
+        "statement"
+      ]
+    }
+  },
+  {
+    "name": "de_issuers_list",
+    "description": "The German issuers whose published workbook is read (id, name, report, sheets used) and those that are not covered with the reason, for example Siemens, which publishes its audited statements only as PDF.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "name": "@pipeworx/mcp-de-issuer-statements",
+  "version": "0.1.0",
+  "description": "German issuers' consolidated statements, read from the workbook each issuer itself publishes with its annual report. Read live on every call; not XBRL-tagged; never mixed with tagged data.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./tools.json": "./tools.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "mcp-de-issuer-statements": "bin/cli.js"
+  },
+  "files": ["bin/", "lib/", "tools.json", "server.json"],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "pipeworx", "de-issuer-statements"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pipeworx-io/mcp-de-issuer-statements.git"
+  },
+  "mcpName": "io.github.pipeworx-io/de-issuer-statements",
+  "pipeworx": {
+    "mode": "gateway",
+    "slug": "de-issuer-statements",
+    "gatewaySlug": "de-issuer-statements",
+    "sourceHash": "v1-6ee89e1a34df6ffd3b49a0ea0fa1a71051eb931c626ccf8a3462c5c49caf6fb9",
+    "sourceCommit": "6d89755506029d5e3ce1d332787b26c7db18a843"
+  }
+}
